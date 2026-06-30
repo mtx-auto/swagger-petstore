@@ -18,7 +18,10 @@ def addPet(body: dict = None) -> dict:
     response = httpx.request("POST", url, json=body, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -29,7 +32,10 @@ def updatePet(body: dict = None) -> dict:
     response = httpx.request("PUT", url, json=body, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -46,7 +52,10 @@ def findPetsByStatus(
     )
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -57,7 +66,10 @@ def getPetById(petId: int) -> dict:
     response = httpx.request("GET", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -76,7 +88,10 @@ def updatePetWithForm(
     )
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -87,7 +102,10 @@ def deletePet(petId: int) -> dict:
     response = httpx.request("DELETE", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -105,7 +123,10 @@ def uploadFile(
     )
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -116,7 +137,10 @@ def getInventory() -> dict:
     response = httpx.request("GET", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -127,7 +151,10 @@ def placeOrder(body: dict = None) -> dict:
     response = httpx.request("POST", url, json=body, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -138,7 +165,10 @@ def getOrderById(orderId: int) -> dict:
     response = httpx.request("GET", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -149,7 +179,10 @@ def deleteOrder(orderId: int) -> dict:
     response = httpx.request("DELETE", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -160,7 +193,10 @@ def createUser(body: dict = None) -> dict:
     response = httpx.request("POST", url, json=body, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -171,7 +207,10 @@ def createUsersWithArrayInput(body: dict = None) -> dict:
     response = httpx.request("POST", url, json=body, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -182,7 +221,10 @@ def createUsersWithListInput(body: dict = None) -> dict:
     response = httpx.request("POST", url, json=body, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -197,7 +239,10 @@ def loginUser(username: str, password: str) -> dict:
     )
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -208,7 +253,10 @@ def logoutUser() -> dict:
     response = httpx.request("GET", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -219,7 +267,10 @@ def getUserByName(username: str) -> dict:
     response = httpx.request("GET", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -230,7 +281,10 @@ def updateUser(username: str, body: dict = None) -> dict:
     response = httpx.request("PUT", url, json=body, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
@@ -241,7 +295,10 @@ def deleteUser(username: str) -> dict:
     response = httpx.request("DELETE", url, headers=HEADERS, timeout=30)
     response.raise_for_status()
     try:
-        return response.json()
+        result = response.json()
+        if isinstance(result, list):
+            return {"items": result}
+        return result if isinstance(result, dict) else {"result": result}
     except Exception:
         return {"result": response.text}
 
